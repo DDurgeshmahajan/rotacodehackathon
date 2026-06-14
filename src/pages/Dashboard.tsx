@@ -12,6 +12,7 @@ import Events from './Events';
 import Analytics from './Analytics';
 import Tasks from './Tasks';
 import MemberDashboard from './MemberDashboard';
+import { Leaderboard } from './Leaderboard';
 import UserProfileModal from '../components/UserProfileModal';
 
 const adminNavItems = [
@@ -20,12 +21,14 @@ const adminNavItems = [
   { path: '/dashboard/events', label: 'Events & QR', icon: <Calendar size={20} /> },
   { path: '/dashboard/tasks', label: 'Goals & Tasks', icon: <CheckSquare size={20} /> },
   { path: '/dashboard/analytics', label: 'Analytics Hub', icon: <BarChart2 size={20} /> },
+  { path: '/dashboard/leaderboard', label: 'Leaderboard', icon: <Star size={20} /> },
 ];
 
 const memberNavItems = [
   { path: '/dashboard', label: 'Club Hub', icon: <Home size={20} /> },
   { path: '/dashboard/events', label: 'Upcoming Events', icon: <Calendar size={20} /> },
   { path: '/dashboard/stories', label: 'Event Stories', icon: <BookOpen size={20} /> },
+  { path: '/dashboard/leaderboard', label: 'Leaderboard', icon: <Star size={20} /> },
 ];
 
 const Dashboard = () => {
@@ -399,11 +402,13 @@ const Dashboard = () => {
                   <Route path="/events" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Events clubId={clubId} /></motion.div>} />
                   <Route path="/tasks" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Tasks clubId={clubId} /></motion.div>} />
                   <Route path="/analytics" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Analytics clubId={clubId} /></motion.div>} />
+                  <Route path="/leaderboard" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Leaderboard clubId={clubId} /></motion.div>} />
                 </>
               ) : (
                 <>
                   <Route path="/" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><MemberDashboard clubId={clubId} /></motion.div>} />
                   <Route path="/events" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Events clubId={clubId} /></motion.div>} />
+                  <Route path="/leaderboard" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Leaderboard clubId={clubId} /></motion.div>} />
                   {/* Fallback to member dashboard if they try to access admin routes */}
                   <Route path="*" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><MemberDashboard clubId={clubId} /></motion.div>} />
                 </>
