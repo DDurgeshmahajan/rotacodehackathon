@@ -18,11 +18,17 @@ interface Member {
   college?: string;
 }
 
-const Members = ({ clubId }: { clubId: string | null }) => {
+const Members = ({ clubId, currentUserRole: passedRole }: { clubId: string | null; currentUserRole?: string }) => {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'directory' | 'pending'>('directory');
-  const [currentUserRole, setCurrentUserRole] = useState<string>('member');
+  const [currentUserRole, setCurrentUserRole] = useState<string>(passedRole || 'member');
+
+  useEffect(() => {
+    if (passedRole) {
+      setCurrentUserRole(passedRole);
+    }
+  }, [passedRole]);
 
   useEffect(() => {
     const fetchMembers = async () => {
@@ -41,7 +47,7 @@ const Members = ({ clubId }: { clubId: string | null }) => {
         // Find current user's role
         const currentUser = auth.currentUser;
         if (currentUser) {
-          const myDoc = fetchedMembers.find(m => m.uid === currentUser.uid);
+          const myDoc = fetchedMembers.find(m => m.uid === currentUser.uid || m.id === currentUser.uid);
           if (myDoc) setCurrentUserRole(myDoc.role);
         }
 

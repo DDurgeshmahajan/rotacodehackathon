@@ -398,7 +398,7 @@ const Dashboard = () => {
               {(userRole === 'admin' || userRole === 'secretary') ? (
                 <>
                   <Route path="/" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Overview clubId={clubId} /></motion.div>} />
-                  <Route path="/members" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Members clubId={clubId} /></motion.div>} />
+                  <Route path="/members" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Members clubId={clubId} currentUserRole={userRole} /></motion.div>} />
                   <Route path="/events" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Events clubId={clubId} /></motion.div>} />
                   <Route path="/tasks" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Tasks clubId={clubId} /></motion.div>} />
                   <Route path="/analytics" element={<motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}><Analytics clubId={clubId} /></motion.div>} />
