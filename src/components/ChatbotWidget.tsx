@@ -4,9 +4,9 @@ import { X, Send, Bot, User, Loader2, Sparkles, RotateCcw } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 🔧 CONFIG — Replace this with your HuggingFace Spaces URL
-// e.g. "https://yourname-rotaract-chatbot.hf.space"
+// e.g. 
 // ─────────────────────────────────────────────────────────────────────────────
-const CHATBOT_API_BASE = 'https://yashodeep2006-rotabot.hf.space';
+const CHATBOT_API_BASE = '';
 
 interface Message {
   id: string;
